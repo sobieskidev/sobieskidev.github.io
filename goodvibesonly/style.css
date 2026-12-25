@@ -1,0 +1,36 @@
+:root{
+  --bg:#fff; --ink:#15171a; --soft:#5a6069; --line:#dfe2e6; --panel:#f1f3f5;
+  --star:#ffd60a; --reject:#e5342b; --link:#0a5fd0;
+  --gutter:clamp(16px,5vw,64px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#131416;--ink:#f3f4f5;--soft:#a5abb3;--line:#33363b;--panel:#1e2023;--link:#7db4ff}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+img{max-width:100%;display:block}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:16px var(--gutter)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700}
+.brand img{width:40px;height:40px;border-radius:9px}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.bar nav a,.foot a{display:inline-block;padding:10px 0;color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;margin-top:clamp(56px,8vw,112px);padding:20px var(--gutter) 32px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
+.foot .end{margin-left:auto}
+
+/* Text pages */
+.doc{max-width:calc(44rem + 2*var(--gutter));margin:0 auto;padding:clamp(24px,5vw,56px) var(--gutter) 0;overflow-wrap:break-word}
+.doc h1{font-size:clamp(2rem,5vw,2.875rem);font-weight:800}
+.doc h2{font-size:1.375rem;margin:2.4rem 0 .6rem}
+.doc h3{font-size:1.0625rem;letter-spacing:0;line-height:1.4;margin:1.6rem 0 .25rem}
+.doc p{margin:.7rem 0}
+.doc ul{padding-left:1.25rem;margin:.7rem 0}
+.doc li{margin:.35rem 0}
+.doc .date{color:var(--soft)}
+.write{background:var(--panel);border-radius:16px;padding:20px 24px;margin:1.6rem 0}
+.write a{font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}

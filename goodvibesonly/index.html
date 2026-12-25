@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Cleaner: Good Vibes Only</title>
+<meta name="description" content="Photo Cleaner groups your bursts, picks the sharpest frame and marks the rest for removal. For iPhone, iPad and Mac.">
+<meta property="og:title" content="Photo Cleaner: Good Vibes Only">
+<meta property="og:description" content="Groups your bursts, picks the sharpest frame and marks the rest for removal.">
+<meta property="og:image" content="https://sobieskidev.github.io/goodvibesonly/assets/icon.png">
+<meta property="og:url" content="https://sobieskidev.github.io/goodvibesonly/">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34rem);gap:40px clamp(32px,6vw,96px);align-items:center;max-width:1360px;margin:0 auto;padding:clamp(16px,3vw,48px) var(--gutter) 0}
+.hero h1{font-size:clamp(2.75rem,6.4vw,5.5rem);line-height:.98;font-weight:800;letter-spacing:-.04em}
+.hero .lede{margin-top:24px;font-size:1.25rem;line-height:1.5;max-width:31rem}
+.hero .on{margin-top:20px;font-weight:700}
+.store{display:inline-block;margin-top:24px;padding:14px 24px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+
+.burst{background:#000;color:#fff;border-radius:22px;overflow:hidden}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.f{position:relative;aspect-ratio:1}
+.f::before{content:"";position:absolute;inset:0;background:url(assets/burst.webp) calc(var(--x)*33.3333%) calc(var(--y)*33.3333%)/400% 400%;transition:filter .35s calc(var(--i)*22ms)}
+.f svg{position:absolute;inset:0;margin:auto;width:30%;opacity:0;transition:opacity .25s calc(var(--i)*22ms)}
+.f b{position:absolute;left:6px;top:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--star);opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.f b svg{position:static;width:17px;opacity:1}
+.done .f:not(.best)::before{filter:grayscale(1) brightness(.42)}
+.done .f:not(.best)>svg{opacity:1}
+.done .best b{opacity:1;transform:none}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 16px 20px;min-height:76px}
+.ctl p{font-size:1rem;line-height:1.35}
+.ctl button{flex:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;min-height:46px;background:var(--star);color:#15171a;cursor:pointer}
+.ctl button:hover{background:#ffe04a}
+.ctl button:focus-visible{outline-color:#fff}
+
+section.wide{max-width:1360px;margin:clamp(72px,10vw,144px) auto 0;padding:0 var(--gutter)}
+h2.big{font-size:clamp(2rem,4.4vw,3.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:20ch}
+.strip{list-style:none;margin:clamp(24px,4vw,48px) 0 0;padding:0 var(--gutter) 16px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,21vw,270px);gap:clamp(20px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--gutter)}
+@media (min-width:1360px){.strip{padding-inline:calc((100vw - 1360px)/2 + var(--gutter));scroll-padding:0 calc((100vw - 1360px)/2 + var(--gutter))}}
+.strip li{scroll-snap-align:start}
+.strip img{width:100%;height:auto;border-radius:30px;border:1px solid var(--line)}
+.strip h3{font-size:1.25rem;margin-top:20px}
+.strip p{margin-top:6px;color:var(--soft)}
+
+.mac img{width:100%;height:auto;border-radius:12px;margin-top:clamp(24px,4vw,48px);box-shadow:0 24px 60px -24px rgb(0 0 0/.5)}
+.points{columns:2;column-gap:64px;padding-left:1.2rem;margin:32px 0 0}
+.points li{break-inside:avoid;margin-bottom:12px;padding-left:4px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px)}
+.two h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800}
+.two p{margin-top:16px;max-width:36rem}
+@media (max-width:860px){
+  .hero,.two{grid-template-columns:minmax(0,1fr)}
+  .points{columns:1}
+}
+@media (prefers-reduced-motion:reduce){.f::before,.f svg,.f b{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Photo Cleaner</a>
+  <nav aria-label="Main"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Keep the one good shot</h1>
+    <p class="lede">Photo Cleaner groups your bursts and look-alike photos, picks the sharpest frame and marks the rest for removal. Nothing is deleted until you confirm.</p>
+    <p class="on">For iPhone, iPad and Mac</p>
+    <!-- When the app is live, put its App Store ID here and remove the comment marks:
+    <a class="store" href="https://apps.apple.com/app/idAPP_ID">Get it on the App Store</a>
+    -->
+  </div>
+  <div class="burst" id="burst">
+    <div class="frames" id="frames" role="img" aria-label="A burst of 16 photos of the same tiger, some of them blurred"></div>
+    <div class="ctl"><p id="say" aria-live="polite">16 photos of one tiger</p><button type="button" id="go">Keep the best</button></div>
+  </div>
+</div>
+
+<section class="wide" style="padding-bottom:0"><h2 class="big">From a full library to the photos you’d show someone</h2></section>
+<ol class="strip" tabindex="0" aria-label="How it works on iPhone and iPad">
+  <li><img src="assets/iphone-similar.webp" width="598" height="1300" loading="lazy" alt="Similar tab with bursts listed as groups of 2 to 6 photos"><h3>Bursts, grouped</h3><p>Shots of the same scene land in one group. The best one is marked by sharpness and Apple’s aesthetic score.</p></li>
+  <li><img src="assets/iphone-blurry.webp" width="598" height="1300" loading="lazy" alt="Clean up tab with a sharpness slider above a grid of blurry photos"><h3>Blurry shots, found</h3><p>Missed focus and motion blur, worst first. Move the threshold to suit how you shoot.</p></li>
+  <li><img src="assets/iphone-preview.webp" width="598" height="1300" loading="lazy" alt="Full-screen photo of a lighthouse with star rating, heart and reject buttons"><h3>Stars, heart or bin</h3><p>Zoom in, rate from 1 to 5 stars, or reject and move on.</p></li>
+  <li><img src="assets/iphone-video.webp" width="598" height="1300" loading="lazy" alt="Video player with a strip of frames for scrubbing"><h3>Videos too</h3><p>Drag along the frames to scrub, skip 10 seconds, or play at up to 3x speed.</p></li>
+  <li><img src="assets/iphone-remove.webp" width="598" height="1300" loading="lazy" alt="To remove tab with the rejected photos and a Delete button"><h3>One last look</h3><p>Rejected photos wait in To remove. After you delete them, they stay in Recently Deleted for 30 days.</p></li>
+</ol>
+
+<section class="wide mac">
+  <h2 class="big">On the Mac, it goes through whole disks</h2>
+  <img src="assets/mac-similar.webp" width="2000" height="1236" loading="lazy" alt="Mac app showing a group of four similar photos of horses, with the best one marked">
+  <ul class="points">
+    <li>Scans folders and external disks, RAW files and videos included.</li>
+    <li>Finds identical copies across disks and keeps one on each, so your backups stay intact.</li>
+    <li>Shows saved thumbnails of photos on disks that aren’t connected.</li>
+    <li>Imports from the Photos library or straight from a connected iPhone.</li>
+    <li>Groups photos by person, on the Mac itself.</li>
+    <li>Works from the keyboard: arrows to move, 1–5 to rate, X to reject.</li>
+  </ul>
+</section>
+
+<section class="wide two">
+  <div>
+    <h2>Your photos stay on your device</h2>
+    <p>All the analysis runs on your iPhone, iPad or Mac. There is no account, no advertising and no tracking. The app sends anonymous usage counts, such as how many photos a scan covered, and never the photos themselves.</p>
+    <p><a href="privacy/">Read the privacy policy</a></p>
+  </div>
+  <div>
+    <h2>What you need</h2>
+    <p>iOS or iPadOS 17, or macOS 15. The aesthetic score on iPhone and iPad needs version 18; without it, photos are ranked by sharpness alone.</p>
+    <p>The app speaks English, Polish, German, Spanish, French, Italian and Brazilian Portuguese.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="support/">Support</a><a href="privacy/">Privacy policy</a><a href="privacy-pl/" lang="pl" hreflang="pl">Polityka prywatności</a><a href="support-pl/" lang="pl" hreflang="pl">Pomoc</a>
+  <span>Demo photos from Unsplash. Tiger by Paula Borowska.</span>
+  <a class="end" href="/">Made by SobieskiDev</a>
+</footer>
+
+<script>
+(function(){
+  var best=6, box=document.getElementById('burst'), frames=document.getElementById('frames'),
+      go=document.getElementById('go'), say=document.getElementById('say'), html='';
+  var bin='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></svg>';
+  var star='<b><svg viewBox="0 0 24 24" fill="#15171a"><path d="M12 2l3 6.6 7.200.8-5.400 4.900 1.500 7.100L12 17.800 5.700 21.400l1.500-7.100L1.800 9.400 9 8.600z"/></svg></b>';
+  for(var i=0;i<16;i++) html+='<div class="f'+(i===best?' best':'')+'" style="--x:'+(i%4)+';--y:'+(i>>2)+';--i:'+i+'">'+(i===best?star:bin)+'</div>';
+  frames.innerHTML=html;
+  go.addEventListener('click',function(){
+    var on=box.classList.toggle('done');
+    go.textContent=on?'Undo':'Keep the best';
+    say.textContent=on?'1 kept, 15 marked for removal':'16 photos of one tiger';
+  });
+})();
+</script>
+</body>
+</html>
