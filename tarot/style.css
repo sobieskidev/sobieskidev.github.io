@@ -1,0 +1,131 @@
+:root {
+  --velvet: #121226;
+  --velvet-light: #30223f;
+  --parchment: #f2e3c2;
+  --ink: #211a14;
+  --ink-faded: #614d3b;
+  --vermilion: #c23326;
+  --gold: #d1a64d;
+  --gold-light: #f7db8f;
+  --panel-bg: var(--parchment);
+  --panel-text: var(--ink);
+  --panel-muted: var(--ink-faded);
+  --link: var(--vermilion);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --panel-bg: #231c2e;
+    --panel-text: #efe3c8;
+    --panel-muted: #c2b08f;
+    --link: #f08a6e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--velvet) linear-gradient(180deg, var(--velvet) 0%, var(--velvet-light) 100%) fixed;
+  color: var(--panel-text);
+  font: 18px/1.6 Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, "Times New Roman", serif;
+  padding: 32px 16px 48px;
+}
+
+.page { max-width: 760px; margin: 0 auto; }
+
+.masthead { text-align: center; color: var(--gold-light); margin-bottom: 24px; }
+
+.masthead .app {
+  font-family: Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.masthead h1 {
+  font-family: Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 38px);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin: 10px 0 6px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--vermilion);
+  font-size: 13px;
+}
+.ornament::before, .ornament::after { content: ""; width: 56px; height: 1px; background: var(--gold); }
+
+.panel {
+  background: var(--panel-bg);
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+  border-radius: 8px;
+  padding: clamp(24px, 5vw, 44px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.panel h2 {
+  font-family: Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--link);
+  margin: 32px 0 8px;
+}
+.panel h2:first-of-type { margin-top: 8px; }
+
+.panel h3 { font-size: 18px; font-style: italic; font-weight: normal; margin: 22px 0 4px; }
+.panel p, .panel li { margin: 0 0 12px; }
+.panel ul { padding-left: 22px; margin: 0 0 12px; }
+.panel a { color: var(--link); text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+.updated { color: var(--panel-muted); font-style: italic; margin-bottom: 20px; }
+
+.contact { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--gold); }
+
+nav.footer {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  font-size: 16px;
+}
+nav.footer a { color: var(--gold-light); text-decoration: none; border-bottom: 1px solid transparent; }
+nav.footer a:hover { border-bottom-color: var(--gold-light); }
+nav.footer a[aria-current="page"] { color: var(--gold); pointer-events: none; }
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.choices a {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--panel-text);
+}
+.choices a strong {
+  display: block;
+  font-family: Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  letter-spacing: 0.05em;
+  color: var(--link);
+}

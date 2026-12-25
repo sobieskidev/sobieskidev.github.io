@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcana: Tarot</title>
+<meta name="description" content="Madame Sybil lays the cards face down, turns them one by one and reads them for you. For iPhone and iPad.">
+<meta property="og:title" content="Arcana: Tarot">
+<meta property="og:description" content="Pick a spread, turn the 1909 Rider–Waite–Smith cards and hear a reading written for your question.">
+<meta property="og:image" content="https://sobieskidev.github.io/tarot/assets/icon.png">
+<meta property="og:url" content="https://sobieskidev.github.io/tarot/">
+<meta name="theme-color" content="#121226">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--velvet:#121226;--velvet-light:#30223f;--parchment:#f2e3c2;--gold:#d1a64d;--gold-light:#f7db8f;--red:#b52c20;--gutter:clamp(16px,5vw,64px);--side:max(var(--gutter),calc((100% - 1100px)/2));color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--velvet);color:var(--parchment);font:400 1.1875rem/1.6 Baskerville,"Libre Baskerville","Palatino Linotype",Palatino,Georgia,serif;-webkit-text-size-adjust:100%}
+a{color:var(--gold-light);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--gold-light);outline-offset:4px;border-radius:6px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{color:var(--gold-light);font-weight:600;line-height:1.1;text-wrap:balance}
+img{display:block;max-width:100%}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:16px var(--side)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+.brand img{width:40px;height:40px;border-radius:9px}
+.bar nav{display:flex;gap:22px}.bar nav a,.foot a{display:inline-block;padding:10px 0}
+
+.hero{text-align:center;padding:clamp(20px,3vw,40px) var(--gutter) 0;max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.75rem);letter-spacing:-.015em}
+.hero>p{margin:18px auto 0;max-width:35rem;text-wrap:balance}
+.table{list-style:none;padding:0;margin:clamp(28px,4vw,48px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:clamp(12px,4vw,56px)}
+.pos{font-style:italic}
+.card{display:block;width:100%;aspect-ratio:352/607;margin-top:10px;padding:0;border:0;background:none;cursor:pointer;perspective:1100px;border-radius:5%/3%}
+.card span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.card img{position:absolute;inset:0;width:100%;height:100%;border-radius:5%/3%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .front{transform:rotateY(180deg);background:#efdfbd;padding:4.5%;object-fit:fill}
+.card:not(.up):hover span{transform:translateY(-8px)}
+.card.up{cursor:default}.card.up span{transform:rotateY(180deg)}
+.say{min-height:9.5em;padding-top:14px;font-size:1rem;line-height:1.45}
+.say strong{display:block;color:var(--gold-light);font-size:1.1875rem}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 24px;align-items:center}
+.btn{display:inline-block;font:inherit;font-weight:600;padding:12px 28px;border:0;border-radius:4px;background:var(--red);color:#fff3d6;text-decoration:none;cursor:pointer}
+.btn:hover{background:#c93a2c}
+.btn.ghost{background:none;color:var(--gold-light);box-shadow:inset 0 0 0 1px var(--gold)}
+.btn.ghost:hover{background:rgb(209 166 77/.14)}
+
+section{margin-top:clamp(72px,10vw,136px);padding:0 var(--gutter)}
+.in{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(1.875rem,4vw,3rem)}
+.spreads{list-style:none;padding:0;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--gold)}
+.spreads li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) auto;gap:4px 32px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgb(209 166 77/.45)}
+.spreads h3{font-size:1.375rem}
+.spreads .n{font-style:italic;white-space:nowrap}
+.strip{--side:max(var(--gutter),calc((100% + 2*var(--gutter) - 1100px)/2));list-style:none;padding:0 var(--side) 16px;margin:clamp(24px,4vw,48px) calc(-1*var(--gutter)) 0;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,23vw,290px);gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--side)}
+.strip li{scroll-snap-align:start}
+.strip img{width:100%;height:auto;border-radius:18px;border:1px solid rgb(209 166 77/.4)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,88px)}
+.two p{margin-top:14px;max-width:34rem}
+.foot{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:clamp(64px,8vw,112px);padding:20px var(--side) 32px;border-top:1px solid rgb(209 166 77/.45);font-size:1rem}
+.foot .end{margin-left:auto}
+@media (max-width:760px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .spreads li{grid-template-columns:minmax(0,1fr) auto}.spreads p:not(.n){grid-column:1/-1;grid-row:2}
+  .say{font-size:.9375rem;min-height:13em}.say strong{font-size:1rem}.pos{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.card span{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Arcana: Tarot</a>
+  <nav aria-label="Main"><a href="/tarot/support/en/">Support</a><a href="/tarot/privacy/en/">Privacy</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Sit down. The cards are already on the table.</h1>
+  <p>In Arcana, Madame Sybil lays the cards face down, turns them one by one and reads them as an answer to your question. Go on, turn these three.</p>
+  <ol class="table" id="table"></ol>
+  <div class="act">
+    <a class="btn" href="https://apps.apple.com/app/id6843521500">Get it on the App Store</a>
+    <button class="btn ghost" type="button" id="again">Deal again</button>
+  </div>
+</div>
+
+<section><div class="in">
+  <h2>Five spreads</h2>
+  <ul class="spreads">
+    <li><h3>Classic Tarot</h3><p>Past, present and future, then a forecast for today.</p><p class="n">3 cards</p></li>
+    <li><h3>The Daily Path</h3><p>Your day, your work, your money and your love life.</p><p class="n">4 cards</p></li>
+    <li><h3>Love Tarot for Couples</h3><p>You, your partner, your bond, and a piece of advice.</p><p class="n">4 cards</p></li>
+    <li><h3>Card of the Day</h3><p>One card and what it means for today.</p><p class="n">1 card</p></li>
+    <li><h3>Yes or No Tarot</h3><p>Ask, and get a plain yes or no with the reasons.</p><p class="n">1 card</p></li>
+  </ul>
+</div></section>
+
+<section>
+  <div class="in"><h2>Inside the parlour</h2></div>
+  <ul class="strip" tabindex="0" aria-label="Screenshots">
+    <li><img src="assets/home.webp" width="598" height="1300" loading="lazy" alt="Cover of the app with a woodcut sun and moon"></li>
+    <li><img src="assets/classic3.webp" width="598" height="1300" loading="lazy" alt="Three-card reading with The Devil, Five of Wands and Queen of Cups"></li>
+    <li><img src="assets/love.webp" width="598" height="1300" loading="lazy" alt="Four-card love reading"></li>
+    <li><img src="assets/spreads.webp" width="598" height="1300" loading="lazy" alt="List of the five spreads"></li>
+    <li><img src="assets/detail.webp" width="598" height="1300" loading="lazy" alt="Queen of Cups enlarged"></li>
+  </ul>
+</section>
+
+<section><div class="in two">
+  <div>
+    <h2>Who writes the readings</h2>
+    <p>An AI model from OpenAI writes them, in the voice of Madame Sybil. The app asks before it sends your question and cards, and you need an internet connection.</p>
+    <p>Readings are for reflection and fun. They are not medical, legal or financial advice.</p>
+  </div>
+  <div>
+    <h2>The 1909 deck</h2>
+    <p>All 78 Rider–Waite–Smith cards in Pamela Colman Smith’s original artwork. You can browse the whole deck without asking for a reading.</p>
+    <p>For iPhone and iPad with iOS or iPadOS 17 or later.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot">
+  <a href="/tarot/support/en/">Support</a><a href="/tarot/privacy/en/">Privacy policy</a><a href="/tarot/privacy/pl/" lang="pl" hreflang="pl">Polityka prywatności</a><a href="/tarot/support/pl/" lang="pl" hreflang="pl">Pomoc</a>
+  <a class="end" href="/">Made by SobieskiDev</a>
+</footer>
+
+<script>
+(function(){
+  var deck=[
+    [0,'The Fool','New beginnings, innocence and a leap of faith.'],
+    [1,'The Magician','Willpower, skill and focused intent.'],
+    [2,'The High Priestess','Intuition, mystery and the inner voice.'],
+    [6,'The Lovers','Love, harmony and an important choice.'],
+    [9,'The Hermit','Solitude, reflection and inner guidance.'],
+    [10,'Wheel of Fortune','Cycles, destiny and a turning point.'],
+    [13,'Death','Endings, transformation and transition.'],
+    [17,'The Star','Hope, renewal and serenity.'],
+    [18,'The Moon','Illusion, dreams and the subconscious.'],
+    [19,'The Sun','Joy, success and vitality.'],
+    [21,'The World','Completion, fulfilment and wholeness.']];
+  var pos=['The Past','The Present','The Future'], table=document.getElementById('table');
+  function deal(){
+    var d=deck.slice(), hand=[];
+    while(hand.length<3) hand.push(d.splice(Math.floor(Math.random()*d.length),1)[0]);
+    table.innerHTML=hand.map(function(c,i){
+      return '<li><p class="pos">'+pos[i]+'</p><button type="button" class="card" aria-label="Turn the card for '+pos[i]+'"><span><img src="assets/back.webp" alt=""><img class="front" src="assets/major-'+c[0]+'.webp" alt=""></span></button><p class="say" aria-live="polite"></p></li>';
+    }).join('');
+    [].forEach.call(table.querySelectorAll('.card'),function(b,i){
+      b.addEventListener('click',function(){
+        if(b.classList.contains('up')) return;
+        b.classList.add('up'); b.setAttribute('aria-label',pos[i]+': '+hand[i][1]);
+        b.nextElementSibling.innerHTML='<strong>'+hand[i][1]+'</strong>'+hand[i][2];
+      });
+    });
+  }
+  document.getElementById('again').addEventListener('click',deal);
+  deal();
+})();
+</script>
+</body>
+</html>

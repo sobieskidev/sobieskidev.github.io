@@ -46,6 +46,8 @@ h1,h2,h3,p,ul{margin:0}
 .dish:last-child{border-bottom:3px solid var(--beet-deep)}
 .dish img{width:112px;height:112px;border-radius:25px;display:block;background:#fff}
 .dish h3{font-size:clamp(1.375rem,2.4vw,2rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.dish h3 a{text-decoration:none}
+.dish h3 a:hover,.pic:hover+div h3 a{text-decoration:underline}
 .dish p{margin-top:8px;max-width:36rem}
 .dish .on{font-weight:700}
 .dish nav{display:flex;flex-direction:column;align-items:flex-start;font-weight:700}
@@ -124,9 +126,9 @@ footer{padding:0 var(--gutter) 32px;font-size:1rem}
     <!-- New app: add a folder next to /goodvibesonly/ and copy one <li> below. -->
     <ul class="dishes">
       <li class="dish">
-        <img src="/goodvibesonly/assets/icon.png" width="112" height="112" alt="">
+        <a class="pic" href="/goodvibesonly/" tabindex="-1" aria-hidden="true"><img src="/goodvibesonly/assets/icon.png" width="112" height="112" alt=""></a>
         <div>
-          <h3>Photo Cleaner: Good Vibes Only</h3>
+          <h3><a href="/goodvibesonly/">Photo Cleaner: Good Vibes Only</a></h3>
           <p>You took 24 photos of the same tiger. It finds the sharpest one and helps you bin the rest.</p>
           <p class="on">iPhone, iPad and Mac</p>
         </div>
@@ -137,25 +139,28 @@ footer{padding:0 var(--gutter) 32px;font-size:1rem}
         </nav>
       </li>
       <li class="dish">
-        <img src="/assets/tarot-icon.png" width="112" height="112" alt="">
+        <a class="pic" href="/tarot/" tabindex="-1" aria-hidden="true"><img src="/tarot/assets/icon.png" width="112" height="112" alt=""></a>
         <div>
-          <h3>Arcana: Tarot</h3>
+          <h3><a href="/tarot/">Arcana: Tarot</a></h3>
           <p>Madame Sybil lays the cards face down, turns them one by one and tells you what she sees.</p>
           <p class="on">iPhone and iPad</p>
         </div>
         <nav aria-label="Arcana: Tarot">
+          <a href="/tarot/">See the app</a>
           <a href="https://apps.apple.com/app/id6843521500">App Store</a>
-          <a href="/goodvibesonly-site/tarot/support/en/">Support</a>
-          <a href="/goodvibesonly-site/tarot/privacy/en/">Privacy policy</a>
+          <a href="/tarot/support/en/">Support</a>
+          <a href="/tarot/privacy/en/">Privacy policy</a>
         </nav>
       </li>
       <li class="dish">
-        <img src="/assets/flashki-icon.png" width="112" height="112" alt="">
+        <a class="pic" href="/flashki/" tabindex="-1" aria-hidden="true"><img src="/flashki/assets/icon.png" width="112" height="112" alt=""></a>
         <div>
-          <h3>Flashki</h3>
-          <p>Flashcards for people learning a language.</p>
+          <h3><a href="/flashki/">Flashki</a></h3>
+          <p>Feed it a PDF or a text file. It makes flashcards from the words you don’t know.</p>
+          <p class="on">iPhone and iPad</p>
         </div>
         <nav aria-label="Flashki">
+          <a href="/flashki/">See the app</a>
           <a href="/flashki/privacy/" hreflang="pl">Privacy policy (Polish)</a>
         </nav>
       </li>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashki: flashcards from any text</title>
+<meta name="description" content="Give Flashki a PDF or a text file and it makes flashcards from the words you don’t know. For iPhone and iPad.">
+<meta property="og:title" content="Flashki">
+<meta property="og:description" content="Flashcards from any PDF or text file.">
+<meta property="og:image" content="https://sobieskidev.github.io/flashki/assets/icon.png">
+<meta property="og:url" content="https://sobieskidev.github.io/flashki/">
+<meta name="theme-color" content="#ff7d96">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{--pink:#ff7d96;--yellow:#ffcd6b;--green:#8fe08f;--pale:#e1e8ed;--ink:#0b0b0c;--gutter:clamp(16px,5vw,64px);--side:max(var(--gutter),calc((100% - 1240px)/2 + var(--gutter)));--rule:5px solid var(--ink);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:500 1.125rem/1.55 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Nunito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+:focus-visible{outline:4px solid #2352d8;outline-offset:3px;border-radius:8px}
+h1,h2,h3,p,ol{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+img{display:block}
+.top{background:var(--pink);border-bottom:var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--side)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:9px;background:#fff}
+.bar a:not(.brand),.foot a{display:inline-block;padding:10px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:40px clamp(32px,7vw,112px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,40px) var(--gutter) clamp(48px,6vw,80px)}
+.hero h1{font-size:clamp(2.75rem,6.6vw,5.5rem)}
+.hero .lede{margin-top:22px;font-size:1.25rem;max-width:30rem}
+.hero .on{margin-top:18px;font-weight:800}
+
+.stack{position:relative;margin:0 0 22px 22px}
+.stack::before{content:"";position:absolute;inset:26px 26px -22px -22px;border:var(--rule);border-radius:30px;background:linear-gradient(var(--yellow) 34%,var(--ink) 34%,var(--ink) calc(34% + 5px),var(--pale) calc(34% + 5px))}
+.fc{position:relative;border:var(--rule);border-radius:30px;background:#fff;overflow:hidden}
+.word{padding:30px 20px 26px;background:var(--yellow);border-bottom:var(--rule);text-align:center}
+.word b{display:block;font-size:clamp(2.25rem,5vw,3.25rem);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.word span{display:block;margin-top:8px}
+.ans{display:grid;place-items:center;width:100%;min-height:150px;padding:20px;border:0;background:none;font:inherit;font-size:2rem;font-weight:800;color:inherit;cursor:pointer}
+.ans i{font-style:normal;filter:blur(11px);transition:filter .25s}
+.ans.on i{filter:none}
+.ans small{font-size:1rem;font-weight:600}
+.ans.on small{visibility:hidden}
+.pick{display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+.pick button{font:inherit;font-weight:800;min-height:64px;padding:8px;border:0;background:var(--pale);color:inherit;cursor:pointer}
+.pick button+button{border-left:var(--rule);background:var(--green)}
+.pick button:hover{filter:brightness(1.05)}
+.ans:focus-visible,.pick button:focus-visible{outline-offset:-7px}
+.tally{position:relative;padding-top:38px;text-align:center;font-weight:700}
+
+.how{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter)}
+h2{font-size:clamp(2rem,4.6vw,3.5rem)}
+.how ol{list-style:none;padding:0;margin-top:clamp(24px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}
+.how h3{font-size:1.375rem;font-weight:800;line-height:1.2}
+.how li{border-top:var(--rule);padding-top:18px}
+.how li p{margin-top:8px}
+
+.again{background:var(--yellow);border-block:var(--rule);padding:clamp(48px,7vw,96px) var(--gutter)}
+.again>div{max-width:calc(1240px - 2*var(--gutter));margin:0 auto}
+.again p{margin-top:16px;max-width:36rem}
+.days{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.days li{border:var(--rule);border-radius:20px;background:#fff;padding:18px 8px;text-align:center;font-weight:800;line-height:1.2}
+.days li:last-child{background:var(--green)}
+.foot{display:flex;flex-wrap:wrap;gap:0 24px;padding:20px var(--side) 32px}
+.foot .end{margin-left:auto}
+@media (max-width:820px){
+  .hero,.how ol{grid-template-columns:minmax(0,1fr)}
+  .days{grid-template-columns:repeat(2,minmax(0,1fr))}.days li:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.ans i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="bar">
+    <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Flashki</a>
+    <a href="privacy/" hreflang="pl">Privacy (Polish)</a>
+  </header>
+  <main class="hero">
+    <div>
+      <h1>Learn the words you don’t know yet</h1>
+      <p class="lede">Give Flashki a PDF or a text file in the language you’re learning. It picks out the words you don’t know and turns them into flashcards.</p>
+      <p class="on">For iPhone and iPad</p>
+    </div>
+    <div>
+      <div class="stack"><div class="fc">
+        <p class="word"><b id="w" lang="pl"></b><span id="s" lang="pl"></span></p>
+        <button class="ans" id="a" type="button"><i id="t"></i><small>Tap to see the answer</small></button>
+        <div class="pick"><button type="button" id="rep">Add to repeats</button><button type="button" id="know">Know it</button></div>
+      </div></div>
+      <p class="tally" id="n" aria-live="polite">Try it: a little Polish</p>
+    </div>
+  </main>
+</div>
+
+<section class="how">
+  <h2>Where the cards come from</h2>
+  <ol>
+    <li><h3>Your own files</h3><p>An article, a script, a chapter of a book. Any PDF or text file will do.</p></li>
+    <li><h3>Your own words</h3><p>Add a word by hand, with its translation and an example sentence.</p></li>
+    <li><h3>Ready-made sets</h3><p>Free sets sorted by level, for when you have nothing to upload.</p></li>
+  </ol>
+</section>
+
+<section class="again"><div>
+  <h2>It asks again, just less often</h2>
+  <p>Words you add to repeats keep coming back. Each time you know one, the gap gets longer, until it counts as learnt.</p>
+  <ol class="days"><li>1 day</li><li>3 days</li><li>7 days</li><li>30 days</li><li>Learnt</li></ol>
+</div></section>
+
+<footer class="foot">
+  <a href="mailto:weglowa504@spoko.pl">Contact</a><a href="privacy/" hreflang="pl">Privacy policy (Polish)</a>
+  <a class="end" href="/">Made by SobieskiDev</a>
+</footer>
+
+<script>
+(function(){
+  var c=[['jabłko','Jem jabłko.','apple'],['zupa','Zupa jest gorąca.','soup'],['tygrys','Tygrys śpi.','tiger'],['karta','Wybierz kartę.','card'],['człowiek','To dobry człowiek.','human']];
+  var i=0,known=0,rep=0,$=function(x){return document.getElementById(x)};
+  function show(){ var k=c[i%c.length]; $('a').classList.remove('on'); $('w').textContent=k[0]; $('s').textContent=k[1]; $('t').textContent=k[2]; $('t').setAttribute('aria-hidden','true'); }
+  function next(){ i++; $('n').textContent=known+' known, '+rep+' to repeat'; show(); }
+  $('a').addEventListener('click',function(){ this.classList.add('on'); $('t').removeAttribute('aria-hidden'); });
+  $('know').addEventListener('click',function(){known++;next()});
+  $('rep').addEventListener('click',function(){rep++;next()});
+  show();
+})();
+</script>
+</body>
+</html>
