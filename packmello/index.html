@@ -1,42 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Packmello — Trip lists, nothing forgotten</title>
-  <meta name="description" content="Smart and manual packing lists that keep the things you can&#x27;t travel without in plain sight.">
-  <style>
-    :root { --accent: #5457D6; }
-    body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; color: #1d1d1f; background: #fbfbfd; }
-    main { max-width: 680px; margin: 0 auto; padding: 64px 24px; }
-    h1 { font-size: 44px; margin: 0; }
-    .subtitle { font-size: 22px; color: #6e6e73; margin: 4px 0 24px; }
-    .button { display: inline-block; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
-    section { margin-top: 48px; }
-    a { color: var(--accent); }
-    footer { margin-top: 64px; font-size: 14px; color: #6e6e73; }
-    @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #000; } .subtitle, footer { color: #a1a1a6; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packmello: packing lists for iPhone</title>
+<meta name="description" content="Packmello builds a packing list for your trip and keeps the things you can’t travel without at the top. For iPhone.">
+<meta property="og:title" content="Packmello">
+<meta property="og:description" content="A packing list for your trip, with the right number of socks and the passport at the top.">
+<meta property="og:image" content="https://sobieskidev.github.io/packmello/assets/icon.png">
+<meta property="og:url" content="https://sobieskidev.github.io/packmello/">
+<meta name="theme-color" content="#5457d6">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --indigo:#5457d6; --night:#23256b; --mist:#e9e8ff; --ink:#1b1c3a; --soft:#55577a;
+  --green:#1b7a40; --green-bg:#dcefe2; --rust:#ad3f0b; --rust-bg:#fbeae0; --sun:#ffc46b;
+  --side:max(16px,5vw,calc((100% - 1120px)/2));
+  --round:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{list-style:none;padding:0}
+h1,h2,h3{font-family:var(--round);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,6.4vw,5.25rem);font-weight:800}
+h2{font-size:clamp(2rem,4.4vw,3.375rem);font-weight:800}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+section,header,footer{padding-inline:var(--side)}
+
+/* First screen: the suitcase from the icon, with a working list inside */
+.top{background:linear-gradient(#7174ea,var(--indigo) 60%);color:#fff;overflow:clip}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:12px;font:700 1.125rem var(--round);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:9px;box-shadow:0 0 0 1px rgb(255 255 255/.35)}
+.bar nav{display:flex;gap:22px;font-weight:600}.bar nav a{padding:10px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:32px clamp(32px,6vw,96px);align-items:center;padding-block:clamp(20px,3vw,40px) clamp(64px,8vw,104px)}
+.hero p{margin-top:22px;max-width:31rem;font-size:1.25rem}
+.hero .soon{font-weight:700;font-size:1.125rem}
+.case{position:relative;padding-top:74px;filter:drop-shadow(0 26px 22px rgb(27 28 90/.35))}
+.case::before{content:"";position:absolute;left:50%;top:0;width:44%;height:120px;margin-left:-22%;border:20px solid #fff;border-bottom:0;border-radius:44px 44px 0 0}
+.case::after{content:"";position:absolute;inset:auto 13% -20px;height:44px;background:linear-gradient(90deg,var(--night) 58px,transparent 58px calc(100% - 58px),var(--night) calc(100% - 58px));border-radius:16px}
+.body{position:relative;z-index:1;background:linear-gradient(#fff,var(--mist));color:var(--ink);border-radius:52px;padding:26px clamp(16px,4vw,26px) 24px;overflow:hidden}
+.trip{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 1.25rem var(--round)}
+.trip span{font:600 1rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--soft);white-space:nowrap}
+.meter{height:6px;margin:10px 0 14px;border-radius:9px;background:#d5d4ef;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .35s}
+#items{display:grid;gap:6px}
+#items button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 14px;border:0;border-radius:14px;background:#fff;text-align:left;font-size:1.0625rem;cursor:pointer;box-shadow:0 1px 0 #d9d8f3}
+#items button:hover{box-shadow:0 0 0 2px var(--indigo)}
+#items .o{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #7d7fa3}
+#items .n{flex:1}
+#items .s{flex:none;width:20px;height:20px;fill:var(--rust)}
+#items .must{background:var(--rust-bg);font-weight:650;box-shadow:0 1px 0 #efd0bf}
+#items [aria-pressed=true]{background:var(--green-bg);color:var(--green);font-weight:400;text-decoration:line-through;box-shadow:none}
+#items [aria-pressed=true] .o{border:0;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.4 3.4L17 9' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:linear-gradient(#fff,var(--mist));text-align:center;padding:20px}
+.done[hidden]{display:none}
+.done svg{width:min(62%,250px)}
+.done path{stroke-dasharray:1;stroke-dashoffset:0;animation:tick .55s ease-out}
+@keyframes tick{from{stroke-dashoffset:1}}
+.done b{font:800 1.75rem var(--round)}
+.plain{min-height:44px;padding:8px 20px;border:2px solid var(--indigo);border-radius:99px;background:none;color:#3f42bd;font-weight:700;cursor:pointer}
+.plain:hover{background:#fff}
+
+/* Counting */
+.count{padding-block:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(32px,6vw,88px);align-items:center}
+.count p{margin-top:18px;max-width:32rem}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend,.days label{padding:0;font-weight:700}
+.days{margin-top:28px}
+.days label{display:flex;justify-content:space-between}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--indigo);cursor:pointer}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:10px 18px;border-radius:99px;background:#ecebfa;font-weight:600}
+.pick input:checked+span{background:var(--indigo);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+#clothes{background:var(--indigo);color:#fff;border-radius:40px;padding:14px clamp(20px,4vw,40px)}
+#clothes div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgb(255 255 255/.3)}
+#clothes div:last-child{border:0}
+#clothes dt{font:600 clamp(1.25rem,2.4vw,1.625rem) var(--round)}
+#clothes dd{font:800 clamp(2.5rem,5vw,4rem)/1 var(--round);font-variant-numeric:tabular-nums}
+
+/* Screens */
+.screens{background:var(--night);color:#fff;padding-block:clamp(64px,9vw,120px) clamp(56px,8vw,100px)}
+.strip{margin:clamp(28px,4vw,52px) calc(-1*var(--side)) 0;padding:0 var(--side) 16px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(232px,25vw,264px);gap:24px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--side)}
+.strip li{scroll-snap-align:start}
+.strip img{border-radius:30px;border:5px solid #0e0f33}
+.strip h3{margin-top:18px;font-size:1.375rem;line-height:1.15}
+.strip p{margin-top:8px;font-size:1.0625rem;line-height:1.45;color:#dcdcff}
+
+/* Catalog */
+.shelf{background:var(--sun);padding-block:clamp(64px,9vw,120px)}
+.shelf>p{margin-top:18px;max-width:38rem}
+.words{margin-top:clamp(24px,3vw,40px);font:700 clamp(1.5rem,3.3vw,2.5rem)/1.3 var(--round);letter-spacing:-.015em}
+.words li{display:inline}
+.words li:not(:last-child)::after{content:", "}
+.words.sport{font-size:clamp(1.125rem,1.9vw,1.5rem);font-weight:600;line-height:1.45;margin-top:14px;max-width:60rem}
+.shelf h3{margin-top:clamp(32px,4vw,52px);font-size:1.5rem}
+
+/* Help */
+.help{padding-block:clamp(64px,9vw,120px);display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,88px)}
+.help h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
+.help p{margin-top:16px;max-width:33rem}
+.mail{display:inline-block;font:800 clamp(1.25rem,2.6vw,1.75rem) var(--round);color:#3f42bd;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:18px 30px;border-top:1px solid #d9d8f3;font-size:1rem}
+footer a{padding:10px 0}footer span{margin-left:auto;padding:10px 0}
+
+@media (max-width:820px){
+  .hero,.count,.help{grid-template-columns:minmax(0,1fr)}
+  .case{width:100%;max-width:460px;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.done path{animation:none}.meter i{transition:none}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Packmello</h1>
-    <p class="subtitle">Trip lists, nothing forgotten</p>
-    <p>Smart and manual packing lists that keep the things you can&#x27;t travel without in plain sight.</p>
-    <p><a class="button" href="#">Download on the App Store</a></p>
 
-    <section id="support">
-      <h2>Support</h2>
-      <p>Questions, bug reports or ideas? Email <a href="mailto:weglowa504@spoko.pl?subject=Packmello%20support">weglowa504@spoko.pl</a>. We usually reply within two business days.</p>
-      <p>When reporting a problem, include your iPhone model, iOS version and the app version (Settings → Version in the app).</p>
-    </section>
+<div class="top">
+  <header class="bar">
+    <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Packmello</a>
+    <nav aria-label="Page"><a href="#support">Support</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>The passport goes first</h1>
+      <p>Packmello builds a packing list for your trip and keeps the things you can’t travel without at the top. Tap an item to pack it.</p>
+      <p class="soon">Coming soon to the App Store, free, for iPhone</p>
+    </div>
+    <div class="case">
+      <div class="body">
+        <div class="trip">Egypt, September <span id="tally" aria-live="polite">2 of 8 packed</span></div>
+        <div class="meter"><i id="bar"></i></div>
+        <ul id="items"></ul>
+        <div class="done" id="done" hidden>
+          <svg viewBox="0 0 400 290" aria-hidden="true"><path pathLength="1" d="M52 150L160 256L350 44" fill="none" stroke="#23a055" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>All packed</b>
+          <button class="plain" id="again" type="button">Unpack it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-    <section id="privacy">
-      <h2>Privacy</h2>
-      <p>Read the <a href="privacy.html">privacy policy</a>. You can change ad consent at any time in the app: Settings → Privacy options.</p>
-    </section>
+<main>
+<section class="count">
+  <div>
+    <h2>It counts the socks for you</h2>
+    <p>Say how long you’re away and what the weather is like. The smart list works out how much to take.</p>
+    <div class="days"><label for="days">Days away <output id="dayOut" for="days">7</output></label><input id="days" type="range" min="1" max="21" value="7"></div>
+    <fieldset><legend>Weather</legend><div class="pick">
+      <label><input type="radio" name="w" id="w1" value="summer" checked><span>Summer</span></label>
+      <label><input type="radio" name="w" id="w2" value="mild"><span>Spring or fall</span></label>
+      <label><input type="radio" name="w" id="w3" value="winter"><span>Winter</span></label>
+    </div></fieldset>
+    <fieldset><legend>On the way</legend><div class="pick"><label><input type="checkbox" id="wash"><span>I can do laundry</span></label></div></fieldset>
+  </div>
+  <dl id="clothes" aria-live="polite"></dl>
+</section>
 
-    <footer>© 2026 Sobieski Dev</footer>
-  </main>
+<section class="screens">
+  <h2>From “where to?” to a zipped bag</h2>
+  <ul class="strip" tabindex="0" aria-label="App screens">
+    <li><img src="assets/questions.webp" width="600" height="1304" loading="lazy" alt="Smart list screen with weather and activity choices"><h3>Answer a few questions</h3><p>Days, type of trip, weather and activities. Add children by age, or a pet.</p></li>
+    <li><img src="assets/amounts.webp" width="600" height="1304" loading="lazy" alt="Item picker with seven T-shirts already ticked"><h3>Check what it ticked</h3><p>Change any amount or add your own items. You can also build the whole list by hand.</p></li>
+    <li><img src="assets/critical.webp" width="600" height="1304" loading="lazy" alt="Packing list with ID card, cash and phone at the top"><h3>Critical items first</h3><p>Documents, money, phone and medicine stay on top until packed. Star anything else that matters.</p></li>
+    <li><img src="assets/packed.webp" width="600" height="1304" loading="lazy" alt="Packed items in green at the bottom of the list"><h3>See only what’s left</h3><p>Packed items turn green and move down. Swipe to remove one, and undo if you change your mind.</p></li>
+    <li><img src="assets/trips.webp" width="600" height="1304" loading="lazy" alt="Three trips with progress rings"><h3>Keep every trip</h3><p>Reuse last year’s list for the next holiday, or share it with whoever packs the other bag.</p></li>
+  </ul>
+</section>
+
+<section class="shelf">
+  <h2>Over 250 things to choose from</h2>
+  <p>Open a section and tap what you need. If something is missing, type it in.</p>
+  <ul class="words"><li>Documents &amp; money</li><li>Clothes</li><li>Underwear</li><li>Accessories</li><li>Toiletries</li><li>Electronics</li><li>Beach</li><li>Camping</li><li>Winter</li><li>First aid kit</li><li>Medicines</li><li>Child</li><li>Pet</li></ul>
+  <h3>And gear for 15 sports</h3>
+  <ul class="words sport"><li>Running</li><li>Gym workout</li><li>Yoga</li><li>Swimming</li><li>Snorkeling</li><li>Scuba diving</li><li>Surfing</li><li>Skiing</li><li>Snowboarding</li><li>Hiking</li><li>Climbing</li><li>Cycling</li><li>Tennis</li><li>Soccer</li><li>Golf</li></ul>
+</section>
+
+<section class="help">
+  <div id="support">
+    <h2>Support</h2>
+    <p>Questions, bugs and ideas go to one inbox. We usually reply within two business days.</p>
+    <p><a class="mail" href="mailto:weglowa504@spoko.pl?subject=Packmello%20support">weglowa504@spoko.pl</a></p>
+    <p>For a bug, add your iPhone model, iOS version and the app version. You’ll find it in the app under Settings → Version.</p>
+  </div>
+  <div id="privacy">
+    <h2>Your lists stay on your iPhone</h2>
+    <p>There’s no account, and packing works offline. Packmello is free because it shows ads, but never while you pack.</p>
+    <p>The <a href="privacy.html">privacy policy</a> says what ads and analytics collect. Where consent is required, you can change it in the app under Settings → Privacy options.</p>
+  </div>
+</section>
+</main>
+
+<footer><a href="/">SobieskiDev</a><a href="privacy.html">Privacy policy</a><span>© 2026 Sobieski Dev</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const start=[['Passport',1,0],['Phone',1,0],['Prescription medicine',1,0],['T-shirts ×8',0,0],['Swimwear ×2',0,0],['Sunscreen',0,0],['Beach towel',0,1],['Sunglasses',0,1]];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const list=$('items'),rows=start.map(([name,must],i)=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.id='item'+i;if(must)b.className='must';
+  b.innerHTML='<i class="o"></i><span class="n"></span>'+(must?'<svg class="s" viewBox="0 0 24 24" role="img" aria-label="critical"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.8 9.4 9 8.6z"/></svg>':'');
+  b.querySelector('.n').textContent=name;
+  b.onclick=()=>{rows[i].on=!rows[i].on;draw(true);b.focus({preventScroll:true})};
+  li.append(b);return{li,b,i,on:false};
+});
+const draw=move=>{
+  const was=new Map(rows.map(r=>[r,r.li.isConnected?r.li.getBoundingClientRect().top:0]));
+  [...rows].sort((a,b)=>a.on-b.on||a.i-b.i).forEach((r,n)=>{r.b.setAttribute('aria-pressed',r.on);if(list.children[n]!==r.li)list.insertBefore(r.li,list.children[n]||null)});
+  if(move&&!still.matches)for(const r of rows){const d=was.get(r)-r.li.getBoundingClientRect().top;if(d)r.li.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,.7,.2,1)'})}
+  const n=rows.filter(r=>r.on).length;
+  $('tally').textContent=n+' of '+rows.length+' packed';$('bar').style.width=n/rows.length*100+'%';
+  const full=n===rows.length;$('done').hidden=!full;list.inert=full;if(full)setTimeout(()=>$('again').focus({preventScroll:true}));
+};
+const reset=()=>{rows.forEach((r,i)=>r.on=!!start[i][2]);draw()};
+$('again').onclick=()=>{reset();rows[0].b.focus({preventScroll:true})};
+reset();
+
+/* The app's own rules, neutral clothing style */
+const per=(d,n)=>Math.max(1,Math.ceil(d/n));
+const count=()=>{
+  const away=+$('days').value,d=$('wash').checked?Math.min(away,6):away,w=document.querySelector('[name=w]:checked').value;
+  $('dayOut').textContent=away;
+  const c={summer:[['T-shirts',d],['Shorts',per(d,3)],['Underpants',d+1],['Pairs of socks',per(d,2)+1]],
+    mild:[['T-shirts',per(d*2,3)],['Pants',per(d,3)],['Sweaters',per(d,4)],['Underpants',d+1],['Pairs of socks',d+1]],
+    winter:[['T-shirts',per(d,2)],['Sweaters',per(d,3)],['Underpants',d+1],['Pairs of warm socks',d+1],['Thermal sets',per(d,4)]]}[w];
+  $('clothes').innerHTML=c.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+};
+for(const e of document.querySelectorAll('.count input'))e.addEventListener('input',count);
+count();
+}
+</script>
 </body>
 </html>
