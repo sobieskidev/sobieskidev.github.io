@@ -22,6 +22,8 @@ img{max-width:100%;display:block}
 .bar nav a,.foot a{display:inline-block;padding:10px 0;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;margin-top:clamp(56px,8vw,112px);padding:20px var(--gutter) 32px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
 .foot .end{margin-left:auto}
+.foot .langs{display:flex;flex-wrap:wrap;gap:0 18px;flex-basis:100%}
+.foot .langs [aria-current]{font-weight:700;text-decoration:none}
 
 /* Text pages */
 .doc{max-width:calc(44rem + 2*var(--gutter));margin:0 auto;padding:clamp(24px,5vw,56px) var(--gutter) 0;overflow-wrap:break-word}
